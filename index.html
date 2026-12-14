@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>COFFEBET | Experiência Premium</title>
+<style>
+:root {
+  --bg:#090909;
+  --panel:#181818;
+  --gold:#d6ad55;
+  --text:#f5f1e8;
+  --muted:#aaa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 6%;border-bottom:1px solid #49391f;
+  position:sticky;top:0;background:#090909;z-index:5;
+}
+.logo{font-size:27px;font-weight:900;color:var(--gold)}
+button{
+  cursor:pointer;border:1px solid #755a2d;border-radius:8px;
+  padding:11px 17px;background:var(--gold);color:#111;
+  font-weight:bold;
+}
+nav{display:flex;gap:10px;flex-wrap:wrap}
+nav button{background:#181818;color:var(--gold)}
+nav button.active{background:var(--gold);color:#111}
+main{max-width:1150px;margin:auto;padding:25px 18px}
+.hero{
+  padding:65px 35px;border-radius:18px;
+  background:linear-gradient(120deg,#211a10,#090909 75%);
+  border:1px solid #49391f;
+}
+h1{font-size:clamp(32px,6vw,58px);color:var(--gold);margin:10px 0}
+h2{color:var(--gold)}
+p{color:var(--muted);line-height:1.6}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;margin:20px 0;
+}
+.card{
+  background:var(--panel);padding:22px;border-radius:13px;
+  border:1px solid #292929;
+}
+.card h3{color:var(--gold)}
+.icon{font-size:32px}
+.tag{color:var(--gold);font-size:12px;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+input{
+  display:block;width:100%;padding:13px;margin:10px 0;
+  background:#101010;border:1px solid #555;color:white;border-radius:7px;
+}
+footer{
+  border-top:1px solid #49391f;padding:25px;text-align:center;
+  color:#888;font-size:12px;margin-top:50px;
+}
+.notice{
+  padding:14px;background:#292115;border-radius:8px;
+  color:#e6c77f;margin:15px 0;font-size:13px;
+}
+.admin-menu{display:flex;gap:8px;flex-wrap:wrap}
+.admin-menu button{background:#222;color:var(--gold)}
+@media(max-width:600px){
+  header{padding:14px;flex-wrap:wrap;gap:12px}
+  nav{width:100%}
+  nav button{flex:1;padding:10px 5px}
+  .hero{padding:35px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">♛ COFFEBET</div>
+  <button onclick="showPage('login')">Minha conta</button>
+</header>
+
+<main>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Início</button>
+    <button onclick="showPage('sports',this)">Esportes</button>
+    <button onclick="showPage('casino',this)">Cassino</button>
+    <button onclick="showPage('admin',this)">Admin</button>
+  </nav>
+
+  <section id="home" class="page active">
+    <div class="hero">
+      <span class="tag">BEM-VINDO À COFFEBET</span>
+      <h1>Sua emoção.<br>Seu estilo.</h1>
+      <p>Uma experiência digital premium com identidade exclusiva.</p>
+      <button onclick="showPage('sports')">Conhecer plataforma →</button>
+    </div>
+    <h2>Explore a COFFEBET</h2>
+    <div class="grid">
+      <div class="card" onclick="showPage('sports')">
+        <div class="icon">🏆</div>
+        <h3>Esportes</h3>
+        <p>Conheça nossa área esportiva demonstrativa.</p>
+      </div>
+      <div class="card" onclick="showPage('casino')">
+        <div class="icon">🎰</div>
+        <h3>Cassino</h3>
+        <p>Conheça o conceito visual do cassino.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Segurança</h3>
+        <p>Arquitetura planejada com foco em proteção.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sports" class="page">
+    <h1>COFFEBET SPORTS</h1>
+    <p>Central esportiva demonstrativa.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">⚽</div><h3>Futebol</h3><p>Área em desenvolvimento.</p></div>
+      <div class="card"><div class="icon">🏀</div><h3>Basquete</h3><p>Área em desenvolvimento.</p></div>
+      <div class="card"><div class="icon">🎾</div><h3>Tênis</h3><p>Área em desenvolvimento.</p></div>
+      <div class="card"><div class="icon">🏐</div><h3>Vôlei</h3><p>Área em desenvolvimento.</p></div>
+    </div>
+  </section>
+
+  <section id="casino" class="page">
+    <h1>COFFEBET CASINO</h1>
+    <p>Galeria de entretenimento demonstrativa.</p>
+    <div class="grid">
+      <div class="card"><div class="icon">🎡</div><h3>Roleta</h3><p>Prévia ilustrativa.</p></div>
+      <div class="card"><div class="icon">🎰</div><h3>Slots</h3><p>Prévia ilustrativa.</p></div>
+      <div class="card"><div class="icon">🃏</div><h3>Blackjack</h3><p>Prévia ilustrativa.</p></div>
+      <div class="card"><div class="icon">♠️</div><h3>Poker</h3><p>Prévia ilustrativa.</p></div>
+    </div>
+  </section>
+
+  <section id="login" class="page">
+    <h1>Minha conta</h1>
+    <div class="card">
+      <p>Área de acesso demonstrativa.</p>
+      <input type="email" placeholder="Seu e-mail">
+      <button onclick="alert('Autenticação ainda não configurada.')">Continuar</button>
+      <div class="notice">Não informe senhas reais. O sistema de contas ainda não está conectado.</div>
+    </div>
+  </section>
+
+  <section id="admin" class="page">
+    <h1>Painel administrativo</h1>
+    <div class="notice">Ambiente de demonstração. Sem autenticação administrativa ou dados reais.</div>
+    <div class="grid">
+      <div class="card"><h3>Usuários demo</h3><h2>03</h2></div>
+      <div class="card"><h3>Jogos demo</h3><h2>04</h2></div>
+      <div class="card"><h3>Depósitos reais</h3><h2>R$ 0,00</h2></div>
+      <div class="card"><h3>Transações reais</h3><h2>00</h2></div>
+    </div>
+    <h2>Configurações</h2>
+    <div class="card">
+      <p>Marca: COFFEBET</p>
+      <p>Tema: Preto e dourado</p>
+      <p>Idioma: Português brasileiro</p>
+      <p>Ambiente: Demonstração</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  COFFEBET © 2026 — PROTÓTIPO DEMONSTRATIVO<br><br>
+  Sem apostas reais, depósitos ou saques.
+</footer>
+
+<script>
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+  const page=document.getElementById(id);
+  if(page) page.classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+  if(button) button.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
