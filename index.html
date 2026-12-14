@@ -191,5 +191,107 @@ function showPage(id,button){
 }
 </script>
 
+<style>
+#coffe-roulette {
+  background: #111;
+  color: #fff;
+  border: 1px solid #c9a34a;
+  border-radius: 16px;
+  padding: 22px;
+  margin: 25px 0;
+  text-align: center;
+}
+#coffe-roulette h2 { color: #d6b45b; }
+#coffe-roulette .wheel {
+  width: 145px;
+  height: 145px;
+  margin: 18px auto;
+  border-radius: 50%;
+  border: 7px solid #d6b45b;
+  background: conic-gradient(#b51f2b 0 50%, #111 50% 75%, #16834a 75%);
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  transition: transform 2s ease-out;
+}
+#coffe-roulette button {
+  background: #d6b45b;
+  color: #111;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: bold;
+  margin: 6px;
+}
+#coffe-roulette button:disabled { opacity: .5; }
+#coffe-roulette select {
+  padding: 10px;
+  border-radius: 7px;
+}
+</style>
+
+<section id="coffe-roulette">
+  <h2>♛ Roleta COFFEBET</h2>
+  <p>Fichas virtuais gratuitas</p>
+  <h3>Saldo: <span id="roulette-balance">1000</span> fichas</h3>
+  <div class="wheel" id="roulette-wheel">♛</div>
+  <p>Escolha sua aposta demonstrativa:</p>
+  <select id="roulette-choice">
+    <option value="red">Vermelho</option>
+    <option value="black">Preto</option>
+    <option value="green">Verde</option>
+  </select>
+  <p>
+    <button onclick="spinCoffeRoulette()">GIRAR ROLETA</button>
+    <button onclick="resetCoffeRoulette()">REINICIAR FICHAS</button>
+  </p>
+  <h3 id="roulette-result">Boa sorte!</h3>
+  <p style="font-size:12px;color:#aaa">
+    Demonstração gratuita. Sem dinheiro real, depósitos ou saques.
+  </p>
+</section>
+
+<script>
+(function () {
+  let balance = 1000;
+  let spinning = false;
+  const balanceEl = document.getElementById('roulette-balance');
+  const resultEl = document.getElementById('roulette-result');
+  const wheel = document.getElementById('roulette-wheel');
+
+  window.spinCoffeRoulette = function () {
+    if (spinning) return;
+    const choice = document.getElementById('roulette-choice').value;
+    const colors = ['red', 'black', 'red', 'black',
+                    'red', 'black', 'red', 'black', 'green'];
+    const result = colors[Math.floor(Math.random() * colors.length)];
+
+    spinning = true;
+    balanceEl.textContent = balance;
+    resultEl.textContent = 'Girando...';
+    wheel.style.transform = 'rotate(' + (1440 + Math.random() * 720) + 'deg)';
+
+    setTimeout(function () {
+      if (choice === result) {
+        balance += result === 'green' ? 140 : 20;
+        resultEl.textContent = 'Você ganhou fichas virtuais!';
+      } else {
+        balance = Math.max(0, balance - 10);
+        resultEl.textContent = 'Não foi dessa vez! Tente novamente.';
+      }
+      balanceEl.textContent = balance;
+      spinning = false;
+    }, 2000);
+  };
+
+  window.resetCoffeRoulette = function () {
+    if (spinning) return;
+    balance = 1000;
+    balanceEl.textContent = balance;
+    resultEl.textContent = 'Fichas restauradas!';
+  };
+})();
+</script>
+
 </body>
 </html>
