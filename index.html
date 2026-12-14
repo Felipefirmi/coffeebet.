@@ -293,5 +293,292 @@ function showPage(id,button){
 })();
 </script>
 
+<style>
+#coffe-pro {
+  background: radial-gradient(circle, #252016, #080808 75%);
+  color: white;
+  border: 1px solid #c9a34a;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 30px 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+#coffe-pro h2 { color: #e3bd62; }
+#pro-wheel {
+  width: 270px;
+  height: 270px;
+  max-width: 80vw;
+  max-height: 80vw;
+  border-radius: 50%;
+  border: 7px solid #c9a34a;
+  margin: 20px auto;
+  position: relative;
+  background: conic-gradient(
+    #13834a 0deg 9.73deg,
+    #111 9.73deg 19.46deg,
+    #b51e2b 19.46deg 29.19deg,
+    #111 29.19deg 38.92deg,
+    #b51e2b 38.92deg 48.65deg,
+    #111 48.65deg 58.38deg,
+    #b51e2b 58.38deg 68.11deg,
+    #111 68.11deg 77.84deg,
+    #b51e2b 77.84deg 87.57deg,
+    #111 87.57deg 97.30deg,
+    #b51e2b 97.30deg 107.03deg,
+    #111 107.03deg 116.76deg,
+    #b51e2b 116.76deg 126.49deg,
+    #111 126.49deg 136.22deg,
+    #b51e2b 136.22deg 145.95deg,
+    #111 145.95deg 155.68deg,
+    #b51e2b 155.68deg 165.41deg,
+    #111 165.41deg 175.14deg,
+    #b51e2b 175.14deg 184.87deg,
+    #111 184.87deg 194.60deg,
+    #b51e2b 194.60deg 204.33deg,
+    #111 204.33deg 214.06deg,
+    #b51e2b 214.06deg 223.79deg,
+    #111 223.79deg 233.52deg,
+    #b51e2b 233.52deg 243.25deg,
+    #111 243.25deg 252.98deg,
+    #b51e2b 252.98deg 262.71deg,
+    #111 262.71deg 272.44deg,
+    #b51e2b 272.44deg 282.17deg,
+    #111 282.17deg 291.90deg,
+    #b51e2b 291.90deg 301.63deg,
+    #111 301.63deg 311.36deg,
+    #b51e2b 311.36deg 321.09deg,
+    #111 321.09deg 330.82deg,
+    #b51e2b 330.82deg 340.55deg,
+    #111 340.55deg 350.28deg,
+    #b51e2b 350.28deg 360deg
+  );
+  transition: transform 5s cubic-bezier(.12,.7,.15,1);
+}
+#pro-ball {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px white;
+}
+#pro-center {
+  position: absolute;
+  inset: 35%;
+  background: #151515;
+  border: 4px solid #d6b45b;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #d6b45b;
+  font-size: 25px;
+}
+#pro-board {
+  display: grid;
+  grid-template-columns: repeat(6,1fr);
+  gap: 4px;
+  margin: 15px 0;
+}
+#pro-board button {
+  padding: 9px 2px;
+  border: 1px solid #c9a34a;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+}
+#coffe-pro button, #coffe-pro select {
+  padding: 11px;
+  border-radius: 7px;
+  margin: 4px;
+  font-weight: bold;
+}
+#coffe-pro .pro-action {
+  background: #d6b45b;
+  color: #111;
+  border: none;
+}
+#coffe-pro .pro-number {
+  background: #222;
+}
+#coffe-pro .pro-red { background: #b51e2b; }
+#coffe-pro .pro-black { background: #080808; }
+#coffe-pro .pro-green { background: #13834a; }
+#pro-history {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#pro-history span {
+  padding: 7px;
+  border-radius: 5px;
+  background: #292929;
+}
+</style>
+
+<section id="coffe-pro">
+  <h2>♛ COFFEBET — ROULETTE PRO</h2>
+  <p>Roleta europeia • 0 a 36</p>
+  <h3>Saldo: <span id="pro-balance">1000</span> fichas</h3>
+
+  <div id="pro-wheel">
+    <div id="pro-ball"></div>
+    <div id="pro-center">♛</div>
+  </div>
+
+  <p>Escolha sua aposta:</p>
+  <select id="pro-bet-type">
+    <option value="red">Vermelho</option>
+    <option value="black">Preto</option>
+    <option value="green">Verde (0)</option>
+    <option value="even">Par</option>
+    <option value="odd">Ímpar</option>
+    <option value="number">Número específico</option>
+  </select>
+
+  <div id="pro-number-area" style="display:none">
+    <select id="pro-number">
+      <script>
+      for(let n=0;n<=36;n++){
+        document.write('<option value="'+n+'">'+n+'</option>');
+      }
+      </script>
+    </select>
+  </div>
+
+  <p>Valor da aposta em fichas:</p>
+  <select id="pro-stake">
+    <option value="10">10</option>
+    <option value="25">25</option>
+    <option value="50">50</option>
+    <option value="100">100</option>
+  </select>
+
+  <div id="pro-board"></div>
+
+  <button class="pro-action" id="pro-spin">GIRAR ROLETA</button>
+  <button class="pro-action" id="pro-reset">REINICIAR SALDO</button>
+
+  <h3 id="pro-result">Faça sua aposta!</h3>
+  <p>Últimos resultados:</p>
+  <div id="pro-history"></div>
+
+  <p style="font-size:11px;color:#aaa">
+    Jogo demonstrativo com fichas virtuais gratuitas.
+    Sem dinheiro real, depósitos ou saques.
+  </p>
+</section>
+
+<script>
+(function(){
+  const redNumbers = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+  const wheelOrder = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
+  let balance = 1000;
+  let spinning = false;
+  let history = [];
+  let rotation = 0;
+
+  const $ = id => document.getElementById(id);
+  const wheel = $('pro-wheel');
+
+  $('pro-bet-type').addEventListener('change',()=>{
+    $('pro-number-area').style.display =
+      $('pro-bet-type').value === 'number' ? 'block':'none';
+  });
+
+  const board = $('pro-board');
+  for(let n=0;n<=36;n++){
+    const b=document.createElement('button');
+    b.className='pro-number '+(n===0?'pro-green':redNumbers.includes(n)?'pro-red':'pro-black');
+    b.textContent=n;
+    b.onclick=()=>{
+      $('pro-bet-type').value='number';
+      $('pro-number').value=n;
+      $('pro-number-area').style.display='block';
+    };
+    board.appendChild(b);
+  }
+
+  function render(){
+    $('pro-balance').textContent=balance;
+    $('pro-history').innerHTML=history.map(n=>{
+      const color=n===0?'pro-green':redNumbers.includes(n)?'pro-red':'pro-black';
+      return '<span class="'+color+'">'+n+'</span>';
+    }).join('');
+  }
+
+  $('pro-spin').onclick=()=>{
+    if(spinning)return;
+    const stake=Number($('pro-stake').value);
+    if(balance<stake){
+      $('pro-result').textContent='Saldo insuficiente. Reinicie suas fichas.';
+      return;
+    }
+
+    const type=$('pro-bet-type').value;
+    const chosen=Number($('pro-number').value);
+    const result=wheelOrder[Math.floor(Math.random()*37)];
+    const index=wheelOrder.indexOf(result);
+
+    balance-=stake;
+    spinning=true;
+    $('pro-spin').disabled=true;
+    $('pro-result').textContent='A bola está girando...';
+
+    rotation+=1800+(360-index*(360/37));
+    wheel.style.transform='rotate('+rotation+'deg)';
+
+    setTimeout(()=>{
+      let win=false;
+      let multiplier=0;
+      if(type==='red' && redNumbers.includes(result)){
+        win=true; multiplier=2;
+      }
+      if(type==='black' && result!==0 && !redNumbers.includes(result)){
+        win=true; multiplier=2;
+      }
+      if(type==='green' && result===0){
+        win=true; multiplier=36;
+      }
+      if(type==='even' && result!==0 && result%2===0){
+        win=true; multiplier=2;
+      }
+      if(type==='odd' && result%2===1){
+        win=true; multiplier=2;
+      }
+      if(type==='number' && chosen===result){
+        win=true; multiplier=36;
+      }
+
+      if(win){
+        balance+=stake*multiplier;
+        $('pro-result').textContent='Resultado: '+result+' — Você ganhou '+(stake*multiplier)+' fichas!';
+      }else{
+        $('pro-result').textContent='Resultado: '+result+' — Não foi dessa vez!';
+      }
+
+      history.unshift(result);
+      history=history.slice(0,10);
+      render();
+      spinning=false;
+      $('pro-spin').disabled=false;
+    },5100);
+  };
+
+  $('pro-reset').onclick=()=>{
+    if(spinning)return;
+    balance=1000;
+    $('pro-result').textContent='Saldo restaurado para 1.000 fichas!';
+    render();
+  };
+
+  render();
+})();
+</script>
+
 </body>
 </html>
