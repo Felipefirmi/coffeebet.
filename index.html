@@ -3,99 +3,265 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>COFFEBET | Premium</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a08">
+<title>COFFEBET | Casino VIP</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090909;
- color:#fff;
- font-family:Arial,sans-serif;
+ margin:0;background:#080a08;color:white;
+ font-family:Arial,sans-serif
 }
 header{
- padding:22px;
- text-align:center;
- border-bottom:1px solid #a98236;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:18px;
+ background:#10130f;border-bottom:1px solid #b58b42
 }
-.logo{
- font-size:28px;
- font-weight:900;
- color:#e7bd60;
+.logo{font-size:25px;font-weight:900;color:#e9c36d}
+.logo span{color:white}
+.credits{
+ color:#e9c36d;font-size:12px;
+ border:1px solid #92702f;padding:10px;border-radius:8px
 }
-.logo span{color:#fff}
-.hero{
- text-align:center;
- padding:65px 20px;
- background:radial-gradient(ellipse at top,#352811,#090909 70%);
+.hero{text-align:center;padding:35px 15px}
+.hero h1{color:#e9c36d;margin-bottom:8px}
+.hero p{color:#aaa;font-size:13px}
+.tag{color:#e9c36d;font-size:10px;letter-spacing:3px}
+main{max-width:950px;margin:auto;padding:15px}
+.section-title{
+ color:#e9c36d;text-align:center;
+ letter-spacing:2px;margin:20px 0
 }
-.tag{
- display:inline-block;
- border:1px solid #b18b3c;
- padding:8px 15px;
- border-radius:20px;
- color:#e9c66f;
- font-size:11px;
- letter-spacing:2px;
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px
 }
-h1{
- color:#e8c36b;
- font-size:36px;
- margin:25px 0 12px;
+.game{
+ background:linear-gradient(145deg,#24251d,#10120f);
+ border:1px solid #8b6b32;border-radius:12px;
+ overflow:hidden;text-align:center;padding-bottom:16px
 }
-p{
- color:#aaa;
- line-height:1.7;
+.game-art{
+ height:125px;display:flex;align-items:center;
+ justify-content:center;font-size:65px;
+ background:radial-gradient(circle,#315b39,#102217 75%);
+ border-bottom:1px solid #947338
 }
-main{
- max-width:650px;
- margin:35px auto;
- padding:25px;
- text-align:center;
+.game h3{color:#e9c36d;margin:15px 5px 7px}
+.game p{color:#aaa;font-size:11px}
+button{
+ cursor:pointer;background:#b48b43;color:#111;
+ border:0;padding:12px 18px;border-radius:7px;
+ font-weight:bold
 }
-.welcome{
- border:1px solid #765b2c;
- border-radius:12px;
- padding:30px 20px;
- background:linear-gradient(145deg,#201b10,#111);
+.table-screen{display:none;text-align:center}
+.back{
+ background:#20251f;color:#e9c36d;
+ border:1px solid #8b6b32;margin-bottom:18px
 }
-.welcome h2{
- color:#e8c36b;
+.table{
+ position:relative;margin:10px auto;
+ max-width:700px;min-height:350px;
+ border:12px solid #65451e;border-radius:48%;
+ background:radial-gradient(ellipse,#176337,#07351d 70%);
+ box-shadow:inset 0 0 25px #000,0 8px 25px #000;
+ padding:45px 15px;display:flex;
+ flex-direction:column;justify-content:center;align-items:center
 }
-footer{
- text-align:center;
- color:#777;
- font-size:11px;
- padding:35px 10px;
+.table:before{
+ content:"COFFEBET VIP";
+ color:#d6b66d;font-weight:bold;
+ letter-spacing:4px;font-size:17px
+}
+.table-label{color:#e8d8a6;font-size:12px;margin:15px}
+.cards{display:flex;justify-content:center;gap:9px;margin:15px}
+.card{
+ width:48px;height:68px;border-radius:6px;
+ background:#fff;color:#171717;
+ display:flex;align-items:center;justify-content:center;
+ font-size:22px;font-weight:bold;
+ box-shadow:0 3px 8px #000
+}
+.red{color:#c62828}
+.chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}
+.chip{
+ border:4px dashed white;border-radius:50%;
+ width:48px;height:48px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:12px;font-weight:bold;color:white
+}
+.c1{background:#b52c2c}.c2{background:#2355a0}
+.c3{background:#26814a}.c4{background:#222}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}
+.result{color:#e9c36d;min-height:25px;font-weight:bold}
+.wheel{
+ width:190px;height:190px;border-radius:50%;
+ border:9px solid #d4ad5c;
+ background:repeating-conic-gradient(#b32121 0deg 15deg,#151515 15deg 30deg,#176437 30deg 32deg);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 0 20px #000;margin:15px auto
+}
+.wheel span{
+ background:#d5ad5d;color:#111;border-radius:50%;
+ width:48px;height:48px;display:flex;
+ align-items:center;justify-content:center;font-weight:bold
+}
+footer{text-align:center;color:#777;font-size:10px;padding:35px}
+@media(max-width:420px){
+ .games{grid-template-columns:1fr}
+ .table{min-height:300px;border-width:8px}
+ .hero h1{font-size:26px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
  <div class="logo">COFF<span>EBET</span></div>
+ <div class="credits">CRÉDITOS DEMO: <span id="credits">1.000</span></div>
 </header>
 
 <section class="hero">
- <div class="tag">EXPERIÊNCIA PREMIUM</div>
- <h1>COFFEBET</h1>
- <p>Entre no universo COFFEBET.</p>
+ <div class="tag">EXPERIÊNCIA EXCLUSIVA</div>
+ <h1>CASINO VIP</h1>
+ <p>Escolha sua mesa e conheça a experiência COFFEBET.</p>
 </section>
 
 <main>
- <div class="welcome">
-  <h2>BEM-VINDO À COFFEBET</h2>
-  <p>Nossa plataforma está sendo preparada.</p>
-  <p>Em breve, novidades por aqui.</p>
- </div>
+ <section id="home">
+  <h2 class="section-title">MESAS PREMIUM</h2>
+  <div class="games">
+   <div class="game">
+    <div class="game-art">♠️</div>
+    <h3>BLACKJACK VIP</h3>
+    <p>Mesa clássica de cartas</p>
+    <button onclick="openTable('blackjack')">ENTRAR NA MESA</button>
+   </div>
+   <div class="game">
+    <div class="game-art">🎡</div>
+    <h3>ROLETA EUROPEIA</h3>
+    <p>Roda clássica de cassino</p>
+    <button onclick="openTable('roulette')">ENTRAR NA MESA</button>
+   </div>
+   <div class="game">
+    <div class="game-art">♦️</div>
+    <h3>BACCARAT VIP</h3>
+    <p>Mesa elegante de cartas</p>
+    <button onclick="openTable('baccarat')">ENTRAR NA MESA</button>
+   </div>
+   <div class="game">
+    <div class="game-art">🂡</div>
+    <h3>POKER VIP</h3>
+    <p>Ambiente de poker</p>
+    <button onclick="openTable('poker')">ENTRAR NA MESA</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="blackjack" class="table-screen">
+  <button class="back" onclick="goHome()">VOLTAR</button>
+  <h2 class="section-title">BLACKJACK VIP</h2>
+  <div class="table">
+   <div class="table-label">MESA DO DEALER</div>
+   <div class="cards" id="dealerCards">
+    <div class="card">?</div><div class="card">?</div>
+   </div>
+   <div class="table-label">SUAS CARTAS</div>
+   <div class="cards" id="playerCards">
+    <div class="card">A♠</div><div class="card red">K♥</div>
+   </div>
+  </div>
+  <div class="chips"><div class="chip c1">10</div><div class="chip c2">25</div><div class="chip c3">50</div></div>
+  <div class="actions"><button onclick="deal()">DISTRIBUIR DEMO</button></div>
+  <div class="result" id="blackResult">Mesa demonstrativa.</div>
+ </section>
+
+ <section id="roulette" class="table-screen">
+  <button class="back" onclick="goHome()">VOLTAR</button>
+  <h2 class="section-title">ROLETA EUROPEIA</h2>
+  <div class="table">
+   <div class="wheel" id="wheel"><span id="wheelNumber">0</span></div>
+   <div class="table-label">MESA DE ROLETA • 0 A 36</div>
+  </div>
+  <div class="chips"><div class="chip c1">10</div><div class="chip c2">25</div><div class="chip c3">50</div></div>
+  <div class="actions"><button onclick="spin()">GIRAR ROLETA DEMO</button></div>
+  <div class="result" id="rouletteResult">Aguardando demonstração.</div>
+ </section>
+
+ <section id="baccarat" class="table-screen">
+  <button class="back" onclick="goHome()">VOLTAR</button>
+  <h2 class="section-title">BACCARAT VIP</h2>
+  <div class="table">
+   <div class="table-label">PLAYER</div>
+   <div class="cards"><div class="card">A♠</div><div class="card red">7♥</div></div>
+   <div class="table-label">BANKER</div>
+   <div class="cards"><div class="card red">K♦</div><div class="card">5♣</div></div>
+  </div>
+  <div class="actions"><button onclick="message('Baccarat em modo demonstrativo.')">NOVA RODADA DEMO</button></div>
+  <div class="result" id="baccaratResult">Mesa demonstrativa.</div>
+ </section>
+
+ <section id="poker" class="table-screen">
+  <button class="back" onclick="goHome()">VOLTAR</button>
+  <h2 class="section-title">POKER VIP</h2>
+  <div class="table">
+   <div class="table-label">MESA DE POKER</div>
+   <div class="cards">
+    <div class="card">A♠</div><div class="card red">K♥</div>
+    <div class="card">Q♣</div><div class="card red">J♦</div>
+    <div class="card">10♠</div>
+   </div>
+   <div class="table-label">COFFEBET • VIP ROOM</div>
+  </div>
+  <div class="actions"><button onclick="message('Poker em modo demonstrativo.')">VER MESA DEMO</button></div>
+  <div class="result" id="pokerResult">Mesa demonstrativa.</div>
+ </section>
 </main>
 
 <footer>
- COFFEBET © 2026 — PLATAFORMA DEMONSTRATIVA
+ COFFEBET © 2026 — JOGOS DEMONSTRATIVOS
+ <br><br>Sem apostas, depósitos ou pagamentos reais.
 </footer>
 
+<script>
+function openTable(id){
+ document.getElementById('home').style.display='none';
+ document.querySelectorAll('.table-screen').forEach(x=>x.style.display='none');
+ document.getElementById(id).style.display='block';
+}
+function goHome(){
+ document.getElementById('home').style.display='block';
+ document.querySelectorAll('.table-screen').forEach(x=>x.style.display='none');
+}
+function message(txt){
+ document.getElementById('baccaratResult').textContent=txt;
+ document.getElementById('pokerResult').textContent=txt;
+}
+function deal(){
+ const suits=['♠','♥','♦','♣'];
+ const ranks=['A','K','Q','J','10','9','8','7'];
+ function randomCard(){
+  let r=ranks[Math.floor(Math.random()*ranks.length)];
+  let s=suits[Math.floor(Math.random()*suits.length)];
+  return r+s;
+ }
+ document.getElementById('playerCards').innerHTML=
+ '<div class="card">'+randomCard()+'</div><div class="card red">'+randomCard()+'</div>';
+ document.getElementById('dealerCards').innerHTML=
+ '<div class="card">'+randomCard()+'</div><div class="card red">?</div>';
+ document.getElementById('blackResult').textContent='Cartas distribuídas para demonstração.';
+}
+function spin(){
+ let n=Math.floor(Math.random()*37);
+ const wheel=document.getElementById('wheel');
+ wheel.style.transition='transform 2s ease-out';
+ wheel.style.transform='rotate(1080deg)';
+ setTimeout(()=>{
+  wheel.style.transform='rotate(0deg)';
+  document.getElementById('wheelNumber').textContent=n;
+  document.getElementById('rouletteResult').textContent='Número demonstrativo: '+n;
+ },2000);
+}
+</script>
 </body>
 </html>
