@@ -5,143 +5,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>COFFEBET | Cassino Premium</title>
+<title>COFFEBET | Premium</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090909;color:#fff;
+ margin:0;
+ background:#090909;
+ color:#fff;
  font-family:Arial,sans-serif;
 }
 header{
- display:flex;justify-content:space-between;
- align-items:center;padding:20px;
- border-bottom:1px solid #8f702e;
+ padding:22px;
+ text-align:center;
+ border-bottom:1px solid #a98236;
 }
-.logo{font-size:25px;font-weight:900;color:#e7bd60}
+.logo{
+ font-size:28px;
+ font-weight:900;
+ color:#e7bd60;
+}
 .logo span{color:#fff}
-.balance{
- background:#191919;padding:10px 13px;
- border:1px solid #a98236;border-radius:8px;
- color:#e9c66f;font-size:13px
-}
 .hero{
- text-align:center;padding:45px 15px 35px;
+ text-align:center;
+ padding:65px 20px;
  background:radial-gradient(ellipse at top,#352811,#090909 70%);
 }
-.hero h1{color:#e8c36b;font-size:32px;margin:0 0 10px}
-.hero p{color:#aaa;font-size:14px}
 .tag{
- display:inline-block;border:1px solid #b18b3c;
- padding:7px 13px;border-radius:20px;
- color:#e9c66f;font-size:11px;letter-spacing:2px;
- margin-bottom:20px
+ display:inline-block;
+ border:1px solid #b18b3c;
+ padding:8px 15px;
+ border-radius:20px;
+ color:#e9c66f;
+ font-size:11px;
+ letter-spacing:2px;
 }
-nav{
- display:flex;justify-content:center;gap:10px;
- padding:15px;flex-wrap:wrap
+h1{
+ color:#e8c36b;
+ font-size:36px;
+ margin:25px 0 12px;
 }
-nav button,.game-button{
- background:#191919;color:#e9c66f;
- border:1px solid #a98236;padding:12px 18px;
- border-radius:7px;font-weight:bold
+p{
+ color:#aaa;
+ line-height:1.7;
 }
-main{max-width:900px;margin:auto;padding:10px 15px}
-.section-title{
- color:#e9c66f;text-align:center;
- letter-spacing:2px;margin:25px 0
+main{
+ max-width:650px;
+ margin:35px auto;
+ padding:25px;
+ text-align:center;
 }
-.games{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:13px
-}
-.game{
+.welcome{
+ border:1px solid #765b2c;
+ border-radius:12px;
+ padding:30px 20px;
  background:linear-gradient(145deg,#201b10,#111);
- border:1px solid #765b2c;border-radius:12px;
- overflow:hidden;text-align:center;padding-bottom:18px
 }
-.game-art{
- height:130px;display:flex;align-items:center;
- justify-content:center;font-size:65px;
- background:radial-gradient(circle,#4c3719,#111 70%)
+.welcome h2{
+ color:#e8c36b;
 }
-.game h3{color:#e8c36b}
-.game p{font-size:12px;color:#999;padding:0 8px}
-.game-button{cursor:pointer}
-.game-screen{
- display:none;background:#111;
- border:1px solid #a98236;border-radius:12px;
- margin-top:25px;padding:20px;text-align:center
-}
-.game-screen h2{color:#e8c36b}
 footer{
- text-align:center;color:#777;font-size:11px;
- padding:35px 10px
-}
-@media(max-width:400px){
- .games{grid-template-columns:1fr}
- .hero h1{font-size:27px}
+ text-align:center;
+ color:#777;
+ font-size:11px;
+ padding:35px 10px;
 }
 </style>
 </head>
 
 <body>
+
 <header>
  <div class="logo">COFF<span>EBET</span></div>
- <div class="balance">CRÉDITOS: R$ <span id="balance">1.000,00</span></div>
 </header>
 
 <section class="hero">
  <div class="tag">EXPERIÊNCIA PREMIUM</div>
- <h1>SEU CASSINO</h1>
+ <h1>COFFEBET</h1>
  <p>Entre no universo COFFEBET.</p>
 </section>
 
-<nav>
- <button onclick="showHome()">INÍCIO</button>
- <button onclick="showGame('blackjack')">BLACKJACK</button>
- <button onclick="showGame('roulette')">ROLETA</button>
-</nav>
-
 <main>
- <h2 class="section-title">JOGOS EM DESTAQUE</h2>
-
- <div class="games" id="games">
-  <div class="game">
-   <div class="game-art">♠️</div>
-   <h3>BLACKJACK</h3>
-   <p>Cartas, estratégia e mesa clássica.</p>
-   <button class="game-button" onclick="showGame('blackjack')">JOGAR</button>
-  </div>
-
- 
-
- <section class="game-screen" id="blackjack">
-  <h2>♠ BLACKJACK</h2>
-  <p>Mesa profissional em desenvolvimento.</p>
-  <p>Créditos virtuais demonstrativos.</p>
-  <button class="game-button" onclick="showHome()">VOLTAR</button>
- </section>
-
-
+ <div class="welcome">
+  <h2>BEM-VINDO À COFFEBET</h2>
+  <p>Nossa plataforma está sendo preparada.</p>
+  <p>Em breve, novidades por aqui.</p>
+ </div>
+</main>
 
 <footer>
  COFFEBET © 2026 — PLATAFORMA DEMONSTRATIVA
- <br><br>Jogos demonstrativos, sem apostas ou pagamentos reais.
 </footer>
 
-<script>
-function showHome(){
- document.getElementById('games').style.display='grid';
- document.querySelector('.section-title').style.display='block';
- document.querySelectorAll('.game-screen').forEach(x=>x.style.display='none');
-}
-function showGame(name){
- document.getElementById('games').style.display='none';
- document.querySelector('.section-title').style.display='none';
- document.querySelectorAll('.game-screen').forEach(x=>x.style.display='none');
- document.getElementById(name).style.display='block';
-}
-</script>
 </body>
 </html>
