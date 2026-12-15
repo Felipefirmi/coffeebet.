@@ -580,5 +580,322 @@ function showPage(id,button){
 })();
 </script>
 
+<style>
+#bj-game {
+  display:none;
+  background:#080b0a;
+  color:#f4e4b0;
+  padding:20px 12px;
+  border:1px solid #b38b36;
+  border-radius:16px;
+  margin:20px auto;
+  max-width:650px;
+  font-family:Arial,sans-serif;
+}
+#bj-game h2 {
+  text-align:center;
+  color:#e5bd62;
+  letter-spacing:3px;
+}
+.bj-status {
+  text-align:center;
+  color:#d5c28f;
+  margin:12px;
+  min-height:22px;
+}
+.bj-table {
+  background:radial-gradient(ellipse,#176442,#073522 75%);
+  border:5px solid #a77b2d;
+  border-radius:130px 130px 24px 24px;
+  padding:25px 12px;
+  min-height:280px;
+  text-align:center;
+  box-shadow:inset 0 0 30px #00190d;
+}
+.bj-label {
+  color:#f5d98e;
+  font-size:12px;
+  letter-spacing:2px;
+  margin:12px;
+}
+.bj-cards {
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  min-height:90px;
+  flex-wrap:wrap;
+}
+.bj-card {
+  background:#fffdf5;
+  color:#161616;
+  width:53px;
+  height:76px;
+  border-radius:7px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  font-size:24px;
+  font-weight:bold;
+  box-shadow:2px 4px 8px #0008;
+  animation:bjdeal .35s ease-out;
+}
+.bj-card.red {color:#d32323}
+.bj-card.back {
+  background:linear-gradient(135deg,#182e65,#080f2a);
+  color:#e9c56e;
+  border:2px solid #d7b65f;
+}
+@keyframes bjdeal {
+  from {transform:translateY(-25px) rotate(-8deg);opacity:0}
+  to {transform:translateY(0) rotate(0);opacity:1}
+}
+.bj-total {
+  color:#fff;
+  font-size:14px;
+  margin:8px;
+}
+.bj-wallet {
+  text-align:center;
+  padding:16px;
+  color:#f3d17b;
+  font-size:19px;
+}
+.bj-bets {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:12px;
+}
+.bj-chip {
+  border:2px solid #d4ad55;
+  background:#171717;
+  color:#f5d47b;
+  width:49px;
+  height:49px;
+  border-radius:50%;
+  font-weight:bold;
+}
+.bj-chip.active {
+  background:#b38b36;
+  color:#111;
+  transform:scale(1.1);
+}
+.bj-actions {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+  margin-top:15px;
+}
+.bj-btn {
+  padding:14px 8px;
+  background:linear-gradient(135deg,#d8b45c,#89601e);
+  color:#15120a;
+  border:1px solid #f4d98c;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:14px;
+}
+.bj-btn:disabled {
+  opacity:.35;
+}
+#bj-start {
+  width:100%;
+  margin-top:15px;
+}
+</style>
+
+<section id="bj-game">
+  <h2>♠ COFFEBET ♠</h2>
+  <div style="text-align:center;color:#c9a75a">
+    BLACKJACK PREMIUM
+  </div>
+
+  <div class="bj-wallet">
+    SALDO VIRTUAL: R$ <span id="bj-balance">1000</span>
+  </div>
+
+  <div class="bj-bets" id="bj-bets">
+    <button class="bj-chip active" data-bet="10">10</button>
+    <button class="bj-chip" data-bet="25">25</button>
+    <button class="bj-chip" data-bet="50">50</button>
+    <button class="bj-chip" data-bet="100">100</button>
+  </div>
+
+  <div class="bj-table">
+    <div class="bj-label">DEALER</div>
+    <div class="bj-cards" id="bj-dealer"></div>
+    <div class="bj-total" id="bj-dealer-total"></div>
+
+    <div style="height:25px"></div>
+
+    <div class="bj-label">JOGADOR</div>
+    <div class="bj-cards" id="bj-player"></div>
+    <div class="bj-total" id="bj-player-total"></div>
+  </div>
+
+  <div class="bj-status" id="bj-status">
+    Escolha suas fichas e comece uma rodada.
+  </div>
+
+  <button class="bj-btn" id="bj-start">
+    INICIAR RODADA
+  </button>
+
+  <div class="bj-actions">
+    <button class="bj-btn" id="bj-hit" disabled>
+      PEDIR CARTA
+    </button>
+    <button class="bj-btn" id="bj-stand" disabled>
+      PARAR
+    </button>
+    <button class="bj-btn" id="bj-double" disabled>
+      DOBRAR
+    </button>
+    <button class="bj-btn" id="bj-new">
+      NOVA RODADA
+    </button>
+  </div>
+
+  <p style="text-align:center;font-size:10px;color:#9d987f">
+    Jogo demonstrativo com créditos virtuais.
+  </p>
+</section>
+
+<script>
+(() => {
+  const game = document.getElementById("bj-game");
+  if (!game || game.dataset.ready) return;
+  game.dataset.ready = "1";
+
+  let balance = 1000;
+  let bet = 10;
+  let player = [];
+  let dealer = [];
+  let active = false;
+  let hidden = true;
+
+  const $ = id => document.getElementById(id);
+  const suits = ["♠","♥","♦","♣"];
+  const values = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+  function card() {
+    return {
+      value: values[Math.floor(Math.random()*13)],
+      suit: suits[Math.floor(Math.random()*4)]
+    };
+  }
+
+  function points(cards) {
+    let total = 0, aces = 0;
+    cards.forEach(c => {
+      if(c.value === "A") { total += 11; aces++; }
+      else total += ["J","Q","K"].includes(c.value) ? 10 : Number(c.value);
+    });
+    while(total > 21 && aces) { total -= 10; aces--; }
+    return total;
+  }
+
+  function render() {
+    function draw(cards, target, conceal) {
+      $(target).innerHTML = cards.map((c,i) => {
+        if(conceal && i===1)
+          return '<div class="bj-card back">★</div>';
+        const red = ["♥","♦"].includes(c.suit);
+        return '<div class="bj-card '+(red?'red':'')+'"><span>'+c.value+'</span><span>'+c.suit+'</span></div>';
+      }).join("");
+    }
+
+    draw(player,"bj-player",false);
+    draw(dealer,"bj-dealer",hidden);
+
+    $("bj-player-total").textContent = "Pontos: "+points(player);
+    $("bj-dealer-total").textContent =
+      "Pontos: "+(hidden ? points(dealer.slice(0,1))+" + ?" : points(dealer));
+
+    $("bj-balance").textContent = balance.toFixed(2);
+  }
+
+  function buttons(on) {
+    $("bj-hit").disabled = !on;
+    $("bj-stand").disabled = !on;
+    $("bj-double").disabled = !on || player.length!==2 || balance < bet;
+    $("bj-start").disabled = on;
+  }
+
+  function finish(message, payout) {
+    balance += payout;
+    active = false;
+    hidden = false;
+    buttons(false);
+    $("bj-status").textContent = message;
+    render();
+  }
+
+  function dealerPlay() {
+    hidden = false;
+    while(points(dealer)<17) dealer.push(card());
+
+    const p = points(player), d = points(dealer);
+    if(p>21) finish("Você estourou! Dealer venceu.",0);
+    else if(d>21 || p>d) finish("VOCÊ VENCEU! 🎉",bet*2);
+    else if(p===d) finish("EMPATE! Aposta devolvida.",bet);
+    else finish("Dealer venceu. Tente novamente.",0);
+  }
+
+  function start() {
+    if(active || balance < bet) {
+      $("bj-status").textContent = "Saldo virtual insuficiente.";
+      return;
+    }
+    balance -= bet;
+    player = [card(),card()];
+    dealer = [card(),card()];
+    active = true;
+    hidden = true;
+    $("bj-status").textContent = "Sua vez! Peça uma carta ou pare.";
+    buttons(true);
+    render();
+
+    if(points(player)===21) dealerPlay();
+  }
+
+  function hit() {
+    if(!active) return;
+    player.push(card());
+    render();
+    if(points(player)>21) finish("Você estourou! Dealer venceu.",0);
+    else if(points(player)===21) dealerPlay();
+  }
+
+  function double() {
+    if(!active || player.length!==2 || balance<bet) return;
+    balance -= bet;
+    bet *= 2;
+    player.push(card());
+    render();
+    if(points(player)>21) finish("Você estourou! Dealer venceu.",0);
+    else dealerPlay();
+  }
+
+  $("bj-bets").addEventListener("click",e=>{
+    const b=e.target.closest("[data-bet]");
+    if(!b || active) return;
+    bet=Number(b.dataset.bet);
+    document.querySelectorAll("#bj-bets .bj-chip").forEach(x=>
+      x.classList.toggle("active",x===b)
+    );
+  });
+
+  $("bj-start").onclick=start;
+  $("bj-new").onclick=start;
+  $("bj-hit").onclick=hit;
+  $("bj-stand").onclick=dealerPlay;
+  $("bj-double").onclick=double;
+
+  render();
+})();
+</script>
+
 </body>
 </html>
