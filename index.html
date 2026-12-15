@@ -3,899 +3,157 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090909">
-<title>COFFEBET | Experiência Premium</title>
+<title>COFFEBET | Cassino Premium</title>
+
 <style>
-:root {
-  --bg:#090909;
-  --panel:#181818;
-  --gold:#d6ad55;
-  --text:#f5f1e8;
-  --muted:#aaa;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,sans-serif;
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;
 }
 header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 6%;border-bottom:1px solid #49391f;
-  position:sticky;top:0;background:#090909;z-index:5;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:20px;
+ border-bottom:1px solid #8f702e;
 }
-.logo{font-size:27px;font-weight:900;color:var(--gold)}
-button{
-  cursor:pointer;border:1px solid #755a2d;border-radius:8px;
-  padding:11px 17px;background:var(--gold);color:#111;
-  font-weight:bold;
+.logo{font-size:25px;font-weight:900;color:#e7bd60}
+.logo span{color:#fff}
+.balance{
+ background:#191919;padding:10px 13px;
+ border:1px solid #a98236;border-radius:8px;
+ color:#e9c66f;font-size:13px
 }
-nav{display:flex;gap:10px;flex-wrap:wrap}
-nav button{background:#181818;color:var(--gold)}
-nav button.active{background:var(--gold);color:#111}
-main{max-width:1150px;margin:auto;padding:25px 18px}
 .hero{
-  padding:65px 35px;border-radius:18px;
-  background:linear-gradient(120deg,#211a10,#090909 75%);
-  border:1px solid #49391f;
+ text-align:center;padding:45px 15px 35px;
+ background:radial-gradient(ellipse at top,#352811,#090909 70%);
 }
-h1{font-size:clamp(32px,6vw,58px);color:var(--gold);margin:10px 0}
-h2{color:var(--gold)}
-p{color:var(--muted);line-height:1.6}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:15px;margin:20px 0;
+.hero h1{color:#e8c36b;font-size:32px;margin:0 0 10px}
+.hero p{color:#aaa;font-size:14px}
+.tag{
+ display:inline-block;border:1px solid #b18b3c;
+ padding:7px 13px;border-radius:20px;
+ color:#e9c66f;font-size:11px;letter-spacing:2px;
+ margin-bottom:20px
 }
-.card{
-  background:var(--panel);padding:22px;border-radius:13px;
-  border:1px solid #292929;
+nav{
+ display:flex;justify-content:center;gap:10px;
+ padding:15px;flex-wrap:wrap
 }
-.card h3{color:var(--gold)}
-.icon{font-size:32px}
-.tag{color:var(--gold);font-size:12px;font-weight:bold}
-.page{display:none}
-.page.active{display:block}
-input{
-  display:block;width:100%;padding:13px;margin:10px 0;
-  background:#101010;border:1px solid #555;color:white;border-radius:7px;
+nav button,.game-button{
+ background:#191919;color:#e9c66f;
+ border:1px solid #a98236;padding:12px 18px;
+ border-radius:7px;font-weight:bold
 }
+main{max-width:900px;margin:auto;padding:10px 15px}
+.section-title{
+ color:#e9c66f;text-align:center;
+ letter-spacing:2px;margin:25px 0
+}
+.games{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px
+}
+.game{
+ background:linear-gradient(145deg,#201b10,#111);
+ border:1px solid #765b2c;border-radius:12px;
+ overflow:hidden;text-align:center;padding-bottom:18px
+}
+.game-art{
+ height:130px;display:flex;align-items:center;
+ justify-content:center;font-size:65px;
+ background:radial-gradient(circle,#4c3719,#111 70%)
+}
+.game h3{color:#e8c36b}
+.game p{font-size:12px;color:#999;padding:0 8px}
+.game-button{cursor:pointer}
+.game-screen{
+ display:none;background:#111;
+ border:1px solid #a98236;border-radius:12px;
+ margin-top:25px;padding:20px;text-align:center
+}
+.game-screen h2{color:#e8c36b}
 footer{
-  border-top:1px solid #49391f;padding:25px;text-align:center;
-  color:#888;font-size:12px;margin-top:50px;
+ text-align:center;color:#777;font-size:11px;
+ padding:35px 10px
 }
-.notice{
-  padding:14px;background:#292115;border-radius:8px;
-  color:#e6c77f;margin:15px 0;font-size:13px;
-}
-.admin-menu{display:flex;gap:8px;flex-wrap:wrap}
-.admin-menu button{background:#222;color:var(--gold)}
-@media(max-width:600px){
-  header{padding:14px;flex-wrap:wrap;gap:12px}
-  nav{width:100%}
-  nav button{flex:1;padding:10px 5px}
-  .hero{padding:35px 20px}
+@media(max-width:400px){
+ .games{grid-template-columns:1fr}
+ .hero h1{font-size:27px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
-  <div class="logo">♛ COFFEBET</div>
-  <button onclick="showPage('login')">Minha conta</button>
+ <div class="logo">COFF<span>EBET</span></div>
+ <div class="balance">CRÉDITOS: R$ <span id="balance">1.000,00</span></div>
 </header>
 
+<section class="hero">
+ <div class="tag">EXPERIÊNCIA PREMIUM</div>
+ <h1>SEU CASSINO</h1>
+ <p>Entre no universo COFFEBET.</p>
+</section>
+
+<nav>
+ <button onclick="showHome()">INÍCIO</button>
+ <button onclick="showGame('blackjack')">BLACKJACK</button>
+ <button onclick="showGame('roulette')">ROLETA</button>
+</nav>
+
 <main>
-  <nav>
-    <button class="active" onclick="showPage('home',this)">Início</button>
-    <button onclick="showPage('sports',this)">Esportes</button>
-    <button onclick="showPage('casino',this)">Cassino</button>
-    <button onclick="showPage('admin',this)">Admin</button>
-  </nav>
+ <h2 class="section-title">JOGOS EM DESTAQUE</h2>
 
-  <section id="home" class="page active">
-    <div class="hero">
-      <span class="tag">BEM-VINDO À COFFEBET</span>
-      <h1>Sua emoção.<br>Seu estilo.</h1>
-      <p>Uma experiência digital premium com identidade exclusiva.</p>
-      <button onclick="showPage('sports')">Conhecer plataforma →</button>
-    </div>
-    <h2>Explore a COFFEBET</h2>
-    <div class="grid">
-      <div class="card" onclick="showPage('sports')">
-        <div class="icon">🏆</div>
-        <h3>Esportes</h3>
-        <p>Conheça nossa área esportiva demonstrativa.</p>
-      </div>
-      <div class="card" onclick="showPage('casino')">
-        <div class="icon">🎰</div>
-        <h3>Cassino</h3>
-        <p>Conheça o conceito visual do cassino.</p>
-      </div>
-      <div class="card">
-        <div class="icon">🛡️</div>
-        <h3>Segurança</h3>
-        <p>Arquitetura planejada com foco em proteção.</p>
-      </div>
-    </div>
-  </section>
+ <div class="games" id="games">
+  <div class="game">
+   <div class="game-art">♠️</div>
+   <h3>BLACKJACK</h3>
+   <p>Cartas, estratégia e mesa clássica.</p>
+   <button class="game-button" onclick="showGame('blackjack')">JOGAR</button>
+  </div>
 
-  <section id="sports" class="page">
-    <h1>COFFEBET SPORTS</h1>
-    <p>Central esportiva demonstrativa.</p>
-    <div class="grid">
-      <div class="card"><div class="icon">⚽</div><h3>Futebol</h3><p>Área em desenvolvimento.</p></div>
-      <div class="card"><div class="icon">🏀</div><h3>Basquete</h3><p>Área em desenvolvimento.</p></div>
-      <div class="card"><div class="icon">🎾</div><h3>Tênis</h3><p>Área em desenvolvimento.</p></div>
-      <div class="card"><div class="icon">🏐</div><h3>Vôlei</h3><p>Área em desenvolvimento.</p></div>
-    </div>
-  </section>
+  <div class="game">
+   <div class="game-art">🎡</div>
+   <h3>ROLETA</h3>
+   <p>A experiência clássica da roleta.</p>
+   <button class="game-button" onclick="showGame('roulette')">JOGAR</button>
+  </div>
+ </div>
 
-  <section id="casino" class="page">
-    <h1>COFFEBET CASINO</h1>
-    <p>Galeria de entretenimento demonstrativa.</p>
-    <div class="grid">
-      <div class="card"><div class="icon">🎡</div><h3>Roleta</h3><p>Prévia ilustrativa.</p></div>
-      <div class="card"><div class="icon">🎰</div><h3>Slots</h3><p>Prévia ilustrativa.</p></div>
-      <div class="card"><div class="icon">🃏</div><h3>Blackjack</h3><p>Prévia ilustrativa.</p></div>
-      <div class="card"><div class="icon">♠️</div><h3>Poker</h3><p>Prévia ilustrativa.</p></div>
-    </div>
-  </section>
+ <section class="game-screen" id="blackjack">
+  <h2>♠ BLACKJACK</h2>
+  <p>Mesa profissional em desenvolvimento.</p>
+  <p>Créditos virtuais demonstrativos.</p>
+  <button class="game-button" onclick="showHome()">VOLTAR</button>
+ </section>
 
-  <section id="login" class="page">
-    <h1>Minha conta</h1>
-    <div class="card">
-      <p>Área de acesso demonstrativa.</p>
-      <input type="email" placeholder="Seu e-mail">
-      <button onclick="alert('Autenticação ainda não configurada.')">Continuar</button>
-      <div class="notice">Não informe senhas reais. O sistema de contas ainda não está conectado.</div>
-    </div>
-  </section>
-
-  <section id="admin" class="page">
-    <h1>Painel administrativo</h1>
-    <div class="notice">Ambiente de demonstração. Sem autenticação administrativa ou dados reais.</div>
-    <div class="grid">
-      <div class="card"><h3>Usuários demo</h3><h2>03</h2></div>
-      <div class="card"><h3>Jogos demo</h3><h2>04</h2></div>
-      <div class="card"><h3>Depósitos reais</h3><h2>R$ 0,00</h2></div>
-      <div class="card"><h3>Transações reais</h3><h2>00</h2></div>
-    </div>
-    <h2>Configurações</h2>
-    <div class="card">
-      <p>Marca: COFFEBET</p>
-      <p>Tema: Preto e dourado</p>
-      <p>Idioma: Português brasileiro</p>
-      <p>Ambiente: Demonstração</p>
-    </div>
-  </section>
+ <section class="game-screen" id="roulette">
+  <h2>🎡 ROLETA</h2>
+  <p>Roleta profissional em desenvolvimento.</p>
+  <p>Créditos virtuais demonstrativos.</p>
+  <button class="game-button" onclick="showHome()">VOLTAR</button>
+ </section>
 </main>
 
 <footer>
-  COFFEBET © 2026 — PROTÓTIPO DEMONSTRATIVO<br><br>
-  Sem apostas reais, depósitos ou saques.
+ COFFEBET © 2026 — PLATAFORMA DEMONSTRATIVA
+ <br><br>Jogos demonstrativos, sem apostas ou pagamentos reais.
 </footer>
 
 <script>
-function showPage(id,button){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.remove('active');
-  });
-  const page=document.getElementById(id);
-  if(page) page.classList.add('active');
-
-  document.querySelectorAll('nav button').forEach(b=>{
-    b.classList.remove('active');
-  });
-  if(button) button.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
+function showHome(){
+ document.getElementById('games').style.display='grid';
+ document.querySelector('.section-title').style.display='block';
+ document.querySelectorAll('.game-screen').forEach(x=>x.style.display='none');
+}
+function showGame(name){
+ document.getElementById('games').style.display='none';
+ document.querySelector('.section-title').style.display='none';
+ document.querySelectorAll('.game-screen').forEach(x=>x.style.display='none');
+ document.getElementById(name).style.display='block';
 }
 </script>
-
-<style>
-#coffe-roulette {
-  background: #111;
-  color: #fff;
-  border: 1px solid #c9a34a;
-  border-radius: 16px;
-  padding: 22px;
-  margin: 25px 0;
-  text-align: center;
-}
-#coffe-roulette h2 { color: #d6b45b; }
-#coffe-roulette .wheel {
-  width: 145px;
-  height: 145px;
-  margin: 18px auto;
-  border-radius: 50%;
-  border: 7px solid #d6b45b;
-  background: conic-gradient(#b51f2b 0 50%, #111 50% 75%, #16834a 75%);
-  display: grid;
-  place-items: center;
-  font-size: 35px;
-  transition: transform 2s ease-out;
-}
-#coffe-roulette button {
-  background: #d6b45b;
-  color: #111;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 20px;
-  font-weight: bold;
-  margin: 6px;
-}
-#coffe-roulette button:disabled { opacity: .5; }
-#coffe-roulette select {
-  padding: 10px;
-  border-radius: 7px;
-}
-</style>
-
-<section id="coffe-roulette">
-  <h2>♛ Roleta COFFEBET</h2>
-  <p>Fichas virtuais gratuitas</p>
-  <h3>Saldo: <span id="roulette-balance">1000</span> fichas</h3>
-  <div class="wheel" id="roulette-wheel">♛</div>
-  <p>Escolha sua aposta demonstrativa:</p>
-  <select id="roulette-choice">
-    <option value="red">Vermelho</option>
-    <option value="black">Preto</option>
-    <option value="green">Verde</option>
-  </select>
-  <p>
-    <button onclick="spinCoffeRoulette()">GIRAR ROLETA</button>
-    <button onclick="resetCoffeRoulette()">REINICIAR FICHAS</button>
-  </p>
-  <h3 id="roulette-result">Boa sorte!</h3>
-  <p style="font-size:12px;color:#aaa">
-    Demonstração gratuita. Sem dinheiro real, depósitos ou saques.
-  </p>
-</section>
-
-<script>
-(function () {
-  let balance = 1000;
-  let spinning = false;
-  const balanceEl = document.getElementById('roulette-balance');
-  const resultEl = document.getElementById('roulette-result');
-  const wheel = document.getElementById('roulette-wheel');
-
-  window.spinCoffeRoulette = function () {
-    if (spinning) return;
-    const choice = document.getElementById('roulette-choice').value;
-    const colors = ['red', 'black', 'red', 'black',
-                    'red', 'black', 'red', 'black', 'green'];
-    const result = colors[Math.floor(Math.random() * colors.length)];
-
-    spinning = true;
-    balanceEl.textContent = balance;
-    resultEl.textContent = 'Girando...';
-    wheel.style.transform = 'rotate(' + (1440 + Math.random() * 720) + 'deg)';
-
-    setTimeout(function () {
-      if (choice === result) {
-        balance += result === 'green' ? 140 : 20;
-        resultEl.textContent = 'Você ganhou fichas virtuais!';
-      } else {
-        balance = Math.max(0, balance - 10);
-        resultEl.textContent = 'Não foi dessa vez! Tente novamente.';
-      }
-      balanceEl.textContent = balance;
-      spinning = false;
-    }, 2000);
-  };
-
-  window.resetCoffeRoulette = function () {
-    if (spinning) return;
-    balance = 1000;
-    balanceEl.textContent = balance;
-    resultEl.textContent = 'Fichas restauradas!';
-  };
-})();
-</script>
-
-<style>
-#coffe-pro {
-  background: radial-gradient(circle, #252016, #080808 75%);
-  color: white;
-  border: 1px solid #c9a34a;
-  border-radius: 18px;
-  padding: 20px;
-  margin: 30px 0;
-  text-align: center;
-  font-family: Arial, sans-serif;
-}
-#coffe-pro h2 { color: #e3bd62; }
-#pro-wheel {
-  width: 270px;
-  height: 270px;
-  max-width: 80vw;
-  max-height: 80vw;
-  border-radius: 50%;
-  border: 7px solid #c9a34a;
-  margin: 20px auto;
-  position: relative;
-  background: conic-gradient(
-    #13834a 0deg 9.73deg,
-    #111 9.73deg 19.46deg,
-    #b51e2b 19.46deg 29.19deg,
-    #111 29.19deg 38.92deg,
-    #b51e2b 38.92deg 48.65deg,
-    #111 48.65deg 58.38deg,
-    #b51e2b 58.38deg 68.11deg,
-    #111 68.11deg 77.84deg,
-    #b51e2b 77.84deg 87.57deg,
-    #111 87.57deg 97.30deg,
-    #b51e2b 97.30deg 107.03deg,
-    #111 107.03deg 116.76deg,
-    #b51e2b 116.76deg 126.49deg,
-    #111 126.49deg 136.22deg,
-    #b51e2b 136.22deg 145.95deg,
-    #111 145.95deg 155.68deg,
-    #b51e2b 155.68deg 165.41deg,
-    #111 165.41deg 175.14deg,
-    #b51e2b 175.14deg 184.87deg,
-    #111 184.87deg 194.60deg,
-    #b51e2b 194.60deg 204.33deg,
-    #111 204.33deg 214.06deg,
-    #b51e2b 214.06deg 223.79deg,
-    #111 223.79deg 233.52deg,
-    #b51e2b 233.52deg 243.25deg,
-    #111 243.25deg 252.98deg,
-    #b51e2b 252.98deg 262.71deg,
-    #111 262.71deg 272.44deg,
-    #b51e2b 272.44deg 282.17deg,
-    #111 282.17deg 291.90deg,
-    #b51e2b 291.90deg 301.63deg,
-    #111 301.63deg 311.36deg,
-    #b51e2b 311.36deg 321.09deg,
-    #111 321.09deg 330.82deg,
-    #b51e2b 330.82deg 340.55deg,
-    #111 340.55deg 350.28deg,
-    #b51e2b 350.28deg 360deg
-  );
-  transition: transform 5s cubic-bezier(.12,.7,.15,1);
-}
-#pro-ball {
-  position: absolute;
-  top: 5px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: white;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  box-shadow: 0 0 8px white;
-}
-#pro-center {
-  position: absolute;
-  inset: 35%;
-  background: #151515;
-  border: 4px solid #d6b45b;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: #d6b45b;
-  font-size: 25px;
-}
-#pro-board {
-  display: grid;
-  grid-template-columns: repeat(6,1fr);
-  gap: 4px;
-  margin: 15px 0;
-}
-#pro-board button {
-  padding: 9px 2px;
-  border: 1px solid #c9a34a;
-  border-radius: 5px;
-  color: white;
-  font-weight: bold;
-}
-#coffe-pro button, #coffe-pro select {
-  padding: 11px;
-  border-radius: 7px;
-  margin: 4px;
-  font-weight: bold;
-}
-#coffe-pro .pro-action {
-  background: #d6b45b;
-  color: #111;
-  border: none;
-}
-#coffe-pro .pro-number {
-  background: #222;
-}
-#coffe-pro .pro-red { background: #b51e2b; }
-#coffe-pro .pro-black { background: #080808; }
-#coffe-pro .pro-green { background: #13834a; }
-#pro-history {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-#pro-history span {
-  padding: 7px;
-  border-radius: 5px;
-  background: #292929;
-}
-</style>
-
-<section id="coffe-pro">
-  <h2>♛ COFFEBET — ROULETTE PRO</h2>
-  <p>Roleta europeia • 0 a 36</p>
-  <h3>Saldo: <span id="pro-balance">1000</span> fichas</h3>
-
-  <div id="pro-wheel">
-    <div id="pro-ball"></div>
-    <div id="pro-center">♛</div>
-  </div>
-
-  <p>Escolha sua aposta:</p>
-  <select id="pro-bet-type">
-    <option value="red">Vermelho</option>
-    <option value="black">Preto</option>
-    <option value="green">Verde (0)</option>
-    <option value="even">Par</option>
-    <option value="odd">Ímpar</option>
-    <option value="number">Número específico</option>
-  </select>
-
-  <div id="pro-number-area" style="display:none">
-    <select id="pro-number">
-      <script>
-      for(let n=0;n<=36;n++){
-        document.write('<option value="'+n+'">'+n+'</option>');
-      }
-      </script>
-    </select>
-  </div>
-
-  <p>Valor da aposta em fichas:</p>
-  <select id="pro-stake">
-    <option value="10">10</option>
-    <option value="25">25</option>
-    <option value="50">50</option>
-    <option value="100">100</option>
-  </select>
-
-  <div id="pro-board"></div>
-
-  <button class="pro-action" id="pro-spin">GIRAR ROLETA</button>
-  <button class="pro-action" id="pro-reset">REINICIAR SALDO</button>
-
-  <h3 id="pro-result">Faça sua aposta!</h3>
-  <p>Últimos resultados:</p>
-  <div id="pro-history"></div>
-
-  <p style="font-size:11px;color:#aaa">
-    Jogo demonstrativo com fichas virtuais gratuitas.
-    Sem dinheiro real, depósitos ou saques.
-  </p>
-</section>
-
-<script>
-(function(){
-  const redNumbers = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
-  const wheelOrder = [0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
-  let balance = 1000;
-  let spinning = false;
-  let history = [];
-  let rotation = 0;
-
-  const $ = id => document.getElementById(id);
-  const wheel = $('pro-wheel');
-
-  $('pro-bet-type').addEventListener('change',()=>{
-    $('pro-number-area').style.display =
-      $('pro-bet-type').value === 'number' ? 'block':'none';
-  });
-
-  const board = $('pro-board');
-  for(let n=0;n<=36;n++){
-    const b=document.createElement('button');
-    b.className='pro-number '+(n===0?'pro-green':redNumbers.includes(n)?'pro-red':'pro-black');
-    b.textContent=n;
-    b.onclick=()=>{
-      $('pro-bet-type').value='number';
-      $('pro-number').value=n;
-      $('pro-number-area').style.display='block';
-    };
-    board.appendChild(b);
-  }
-
-  function render(){
-    $('pro-balance').textContent=balance;
-    $('pro-history').innerHTML=history.map(n=>{
-      const color=n===0?'pro-green':redNumbers.includes(n)?'pro-red':'pro-black';
-      return '<span class="'+color+'">'+n+'</span>';
-    }).join('');
-  }
-
-  $('pro-spin').onclick=()=>{
-    if(spinning)return;
-    const stake=Number($('pro-stake').value);
-    if(balance<stake){
-      $('pro-result').textContent='Saldo insuficiente. Reinicie suas fichas.';
-      return;
-    }
-
-    const type=$('pro-bet-type').value;
-    const chosen=Number($('pro-number').value);
-    const result=wheelOrder[Math.floor(Math.random()*37)];
-    const index=wheelOrder.indexOf(result);
-
-    balance-=stake;
-    spinning=true;
-    $('pro-spin').disabled=true;
-    $('pro-result').textContent='A bola está girando...';
-
-    rotation+=1800+(360-index*(360/37));
-    wheel.style.transform='rotate('+rotation+'deg)';
-
-    setTimeout(()=>{
-      let win=false;
-      let multiplier=0;
-      if(type==='red' && redNumbers.includes(result)){
-        win=true; multiplier=2;
-      }
-      if(type==='black' && result!==0 && !redNumbers.includes(result)){
-        win=true; multiplier=2;
-      }
-      if(type==='green' && result===0){
-        win=true; multiplier=36;
-      }
-      if(type==='even' && result!==0 && result%2===0){
-        win=true; multiplier=2;
-      }
-      if(type==='odd' && result%2===1){
-        win=true; multiplier=2;
-      }
-      if(type==='number' && chosen===result){
-        win=true; multiplier=36;
-      }
-
-      if(win){
-        balance+=stake*multiplier;
-        $('pro-result').textContent='Resultado: '+result+' — Você ganhou '+(stake*multiplier)+' fichas!';
-      }else{
-        $('pro-result').textContent='Resultado: '+result+' — Não foi dessa vez!';
-      }
-
-      history.unshift(result);
-      history=history.slice(0,10);
-      render();
-      spinning=false;
-      $('pro-spin').disabled=false;
-    },5100);
-  };
-
-  $('pro-reset').onclick=()=>{
-    if(spinning)return;
-    balance=1000;
-    $('pro-result').textContent='Saldo restaurado para 1.000 fichas!';
-    render();
-  };
-
-  render();
-})();
-</script>
-
-<style>
-#bj-game {
-  display:none;
-  background:#080b0a;
-  color:#f4e4b0;
-  padding:20px 12px;
-  border:1px solid #b38b36;
-  border-radius:16px;
-  margin:20px auto;
-  max-width:650px;
-  font-family:Arial,sans-serif;
-}
-#bj-game h2 {
-  text-align:center;
-  color:#e5bd62;
-  letter-spacing:3px;
-}
-.bj-status {
-  text-align:center;
-  color:#d5c28f;
-  margin:12px;
-  min-height:22px;
-}
-.bj-table {
-  background:radial-gradient(ellipse,#176442,#073522 75%);
-  border:5px solid #a77b2d;
-  border-radius:130px 130px 24px 24px;
-  padding:25px 12px;
-  min-height:280px;
-  text-align:center;
-  box-shadow:inset 0 0 30px #00190d;
-}
-.bj-label {
-  color:#f5d98e;
-  font-size:12px;
-  letter-spacing:2px;
-  margin:12px;
-}
-.bj-cards {
-  display:flex;
-  justify-content:center;
-  gap:7px;
-  min-height:90px;
-  flex-wrap:wrap;
-}
-.bj-card {
-  background:#fffdf5;
-  color:#161616;
-  width:53px;
-  height:76px;
-  border-radius:7px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  font-size:24px;
-  font-weight:bold;
-  box-shadow:2px 4px 8px #0008;
-  animation:bjdeal .35s ease-out;
-}
-.bj-card.red {color:#d32323}
-.bj-card.back {
-  background:linear-gradient(135deg,#182e65,#080f2a);
-  color:#e9c56e;
-  border:2px solid #d7b65f;
-}
-@keyframes bjdeal {
-  from {transform:translateY(-25px) rotate(-8deg);opacity:0}
-  to {transform:translateY(0) rotate(0);opacity:1}
-}
-.bj-total {
-  color:#fff;
-  font-size:14px;
-  margin:8px;
-}
-.bj-wallet {
-  text-align:center;
-  padding:16px;
-  color:#f3d17b;
-  font-size:19px;
-}
-.bj-bets {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:8px;
-  margin:12px;
-}
-.bj-chip {
-  border:2px solid #d4ad55;
-  background:#171717;
-  color:#f5d47b;
-  width:49px;
-  height:49px;
-  border-radius:50%;
-  font-weight:bold;
-}
-.bj-chip.active {
-  background:#b38b36;
-  color:#111;
-  transform:scale(1.1);
-}
-.bj-actions {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-  margin-top:15px;
-}
-.bj-btn {
-  padding:14px 8px;
-  background:linear-gradient(135deg,#d8b45c,#89601e);
-  color:#15120a;
-  border:1px solid #f4d98c;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:14px;
-}
-.bj-btn:disabled {
-  opacity:.35;
-}
-#bj-start {
-  width:100%;
-  margin-top:15px;
-}
-</style>
-
-<section id="bj-game">
-  <h2>♠ COFFEBET ♠</h2>
-  <div style="text-align:center;color:#c9a75a">
-    BLACKJACK PREMIUM
-  </div>
-
-  <div class="bj-wallet">
-    SALDO VIRTUAL: R$ <span id="bj-balance">1000</span>
-  </div>
-
-  <div class="bj-bets" id="bj-bets">
-    <button class="bj-chip active" data-bet="10">10</button>
-    <button class="bj-chip" data-bet="25">25</button>
-    <button class="bj-chip" data-bet="50">50</button>
-    <button class="bj-chip" data-bet="100">100</button>
-  </div>
-
-  <div class="bj-table">
-    <div class="bj-label">DEALER</div>
-    <div class="bj-cards" id="bj-dealer"></div>
-    <div class="bj-total" id="bj-dealer-total"></div>
-
-    <div style="height:25px"></div>
-
-    <div class="bj-label">JOGADOR</div>
-    <div class="bj-cards" id="bj-player"></div>
-    <div class="bj-total" id="bj-player-total"></div>
-  </div>
-
-  <div class="bj-status" id="bj-status">
-    Escolha suas fichas e comece uma rodada.
-  </div>
-
-  <button class="bj-btn" id="bj-start">
-    INICIAR RODADA
-  </button>
-
-  <div class="bj-actions">
-    <button class="bj-btn" id="bj-hit" disabled>
-      PEDIR CARTA
-    </button>
-    <button class="bj-btn" id="bj-stand" disabled>
-      PARAR
-    </button>
-    <button class="bj-btn" id="bj-double" disabled>
-      DOBRAR
-    </button>
-    <button class="bj-btn" id="bj-new">
-      NOVA RODADA
-    </button>
-  </div>
-
-  <p style="text-align:center;font-size:10px;color:#9d987f">
-    Jogo demonstrativo com créditos virtuais.
-  </p>
-</section>
-
-<script>
-(() => {
-  const game = document.getElementById("bj-game");
-  if (!game || game.dataset.ready) return;
-  game.dataset.ready = "1";
-
-  let balance = 1000;
-  let bet = 10;
-  let player = [];
-  let dealer = [];
-  let active = false;
-  let hidden = true;
-
-  const $ = id => document.getElementById(id);
-  const suits = ["♠","♥","♦","♣"];
-  const values = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-
-  function card() {
-    return {
-      value: values[Math.floor(Math.random()*13)],
-      suit: suits[Math.floor(Math.random()*4)]
-    };
-  }
-
-  function points(cards) {
-    let total = 0, aces = 0;
-    cards.forEach(c => {
-      if(c.value === "A") { total += 11; aces++; }
-      else total += ["J","Q","K"].includes(c.value) ? 10 : Number(c.value);
-    });
-    while(total > 21 && aces) { total -= 10; aces--; }
-    return total;
-  }
-
-  function render() {
-    function draw(cards, target, conceal) {
-      $(target).innerHTML = cards.map((c,i) => {
-        if(conceal && i===1)
-          return '<div class="bj-card back">★</div>';
-        const red = ["♥","♦"].includes(c.suit);
-        return '<div class="bj-card '+(red?'red':'')+'"><span>'+c.value+'</span><span>'+c.suit+'</span></div>';
-      }).join("");
-    }
-
-    draw(player,"bj-player",false);
-    draw(dealer,"bj-dealer",hidden);
-
-    $("bj-player-total").textContent = "Pontos: "+points(player);
-    $("bj-dealer-total").textContent =
-      "Pontos: "+(hidden ? points(dealer.slice(0,1))+" + ?" : points(dealer));
-
-    $("bj-balance").textContent = balance.toFixed(2);
-  }
-
-  function buttons(on) {
-    $("bj-hit").disabled = !on;
-    $("bj-stand").disabled = !on;
-    $("bj-double").disabled = !on || player.length!==2 || balance < bet;
-    $("bj-start").disabled = on;
-  }
-
-  function finish(message, payout) {
-    balance += payout;
-    active = false;
-    hidden = false;
-    buttons(false);
-    $("bj-status").textContent = message;
-    render();
-  }
-
-  function dealerPlay() {
-    hidden = false;
-    while(points(dealer)<17) dealer.push(card());
-
-    const p = points(player), d = points(dealer);
-    if(p>21) finish("Você estourou! Dealer venceu.",0);
-    else if(d>21 || p>d) finish("VOCÊ VENCEU! 🎉",bet*2);
-    else if(p===d) finish("EMPATE! Aposta devolvida.",bet);
-    else finish("Dealer venceu. Tente novamente.",0);
-  }
-
-  function start() {
-    if(active || balance < bet) {
-      $("bj-status").textContent = "Saldo virtual insuficiente.";
-      return;
-    }
-    balance -= bet;
-    player = [card(),card()];
-    dealer = [card(),card()];
-    active = true;
-    hidden = true;
-    $("bj-status").textContent = "Sua vez! Peça uma carta ou pare.";
-    buttons(true);
-    render();
-
-    if(points(player)===21) dealerPlay();
-  }
-
-  function hit() {
-    if(!active) return;
-    player.push(card());
-    render();
-    if(points(player)>21) finish("Você estourou! Dealer venceu.",0);
-    else if(points(player)===21) dealerPlay();
-  }
-
-  function double() {
-    if(!active || player.length!==2 || balance<bet) return;
-    balance -= bet;
-    bet *= 2;
-    player.push(card());
-    render();
-    if(points(player)>21) finish("Você estourou! Dealer venceu.",0);
-    else dealerPlay();
-  }
-
-  $("bj-bets").addEventListener("click",e=>{
-    const b=e.target.closest("[data-bet]");
-    if(!b || active) return;
-    bet=Number(b.dataset.bet);
-    document.querySelectorAll("#bj-bets .bj-chip").forEach(x=>
-      x.classList.toggle("active",x===b)
-    );
-  });
-
-  $("bj-start").onclick=start;
-  $("bj-new").onclick=start;
-  $("bj-hit").onclick=hit;
-  $("bj-stand").onclick=dealerPlay;
-  $("bj-double").onclick=double;
-
-  render();
-})();
-</script>
-
 </body>
 </html>
